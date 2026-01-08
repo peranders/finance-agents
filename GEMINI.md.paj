@@ -1,0 +1,71 @@
+# Finance Agents Project Context
+
+## Overview
+This directory contains the `financial-advisor` project, a multi-agent AI system built with the **Google Agent Developer Kit (ADK)**.
+
+## Project: Financial Advisor
+**Path:** `financial-advisor/`
+
+### Description
+The Financial Advisor is a hierarchical agent system designed to assist users with financial planning and investment strategies. It uses a coordinator agent to orchestrate specialized sub-agents, guiding the user through a structured workflow from market analysis to risk evaluation.
+
+### Architecture
+*   **Framework:** `google-adk`
+*   **Model:** Gemini 2.5 Pro (configurable in code)
+*   **Pattern:** Hierarchical Orchestration
+*   **Root Agent:** `financial_coordinator` (defined in `financial_advisor/agent.py`)
+*   **Sub-Agents:**
+    *   **Data Analyst** (`financial_advisor/sub_agents/data_analyst`): Gathers market data using Google Search.
+    *   **Trading Analyst** (`financial_advisor/sub_agents/trading_analyst`): Develops trading strategies based on data and user profile.
+    *   **Execution Analyst** (`financial_advisor/sub_agents/execution_analyst`): Creates detailed execution plans for selected strategies.
+    *   **Risk Analyst** (`financial_advisor/sub_agents/risk_analyst`): Evaluates overall risks of the proposed plan.
+
+### Key Commands
+**Note:** These commands should be run from within the `financial-advisor/` subdirectory.
+
+#### Setup & Installation
+```bash
+cd financial-advisor
+uv sync
+```
+
+#### Running the Agent
+*   **CLI Mode:**
+    ```bash
+    adk run financial_advisor
+    ```
+*   **Web Interface:**
+    ```bash
+    adk web
+    ```
+
+#### Testing & Quality
+*   **Run Unit Tests:**
+    ```bash
+    uv run pytest tests
+    ```
+*   **Run Evaluation:**
+    ```bash
+    uv run pytest eval
+    ```
+*   **Linting:**
+    ```bash
+    uv run ruff check .
+    ```
+*   **Type Checking:**
+    ```bash
+    uv run mypy .
+    ```
+
+#### Deployment
+Deploy to Vertex AI Agent Engine:
+```bash
+uv sync --group deployment
+uv run deployment/deploy.py --create
+```
+
+### Configuration
+*   **Environment Variables:** Copy `.env.example` to `.env` and set:
+    *   `GOOGLE_CLOUD_PROJECT`
+    *   `GOOGLE_CLOUD_LOCATION`
+    *   `GOOGLE_GENAI_USE_VERTEXAI` (optional)
